@@ -1,0 +1,308 @@
+@use '/resources/scss/common/variables';
+
+
+.about {
+    position: relative;
+    padding-top: clamp(2.5rem, 2.212rem + 1.28vw, 3.75rem);
+    padding-bottom: clamp(2.5rem, 1.635rem + 3.85vw, 6.25rem);
+    background-color: variables.$Back;
+
+    & .content {
+        position: relative;
+        z-index: 1;
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        gap: clamp(3.75rem, 2.596rem + 5.13vw, 8.75rem);
+
+        & .top {
+            display: flex;
+            gap: clamp(2.5rem, 2.212rem + 1.28vw, 3.75rem);
+
+            & .showcase {
+                position: relative;
+                max-width: 650px;
+                width: 100%;
+
+                &__image {
+                    width: 100%;
+                    height: 100%;
+                    border-radius: 20px;
+                    border: 1px solid variables.$Light;
+                    padding: 20px;
+
+                    & img {
+                        border-radius: 16px;
+                        width: 100%;
+                        height: 100%;
+                        display: block;
+                        object-fit: cover;
+                    }
+                }
+
+                &__advantages {
+                    width: 100%;
+                    position: absolute;
+                    z-index: 1;
+                    left: 50%;
+                    bottom: -60px;
+                    transform: translateX(-50%);
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+
+                    & .item {
+                        max-width: 200px;
+                        width: 100%;
+                        height: clamp(7rem, 6.567rem + 1.92vw, 8.875rem);
+                        display: flex;
+                        flex-direction: column;
+                        gap: 4px;
+                        padding: clamp(1.25rem, 1.135rem + 0.51vw, 1.75rem) clamp(0.75rem, 0.519rem + 1.03vw, 1.75rem);
+                        border-radius: 24px;
+                        background: variables.$White;
+                        box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.10), 0 4px 6px -4px rgba(0, 0, 0, 0.10);
+                        margin-left: -20px;
+
+                        &:first-child {
+                            margin-left: 0;
+                        }
+
+                        & span {
+                            color: variables.$Brown;
+                            font-family: variables.$LinguaFranca;
+                            font-size: clamp(1.5rem, 1.385rem + 0.51vw, 2rem);
+                            font-style: italic;
+                            font-weight: 400;
+                            line-height: 120%;
+                            letter-spacing: -0.64px;
+                        }
+
+                        & p {
+                            color: variables.$Brown;
+                            font-family: variables.$Manrope;
+                            font-size: clamp(0.75rem, 0.692rem + 0.26vw, 1rem);
+                            font-style: normal;
+                            font-weight: 500;
+                            line-height: 140%;
+                            margin: 0;
+                        }
+                    }
+                }
+
+            }
+
+            & .info {
+                max-width: 690px;
+                width: 100%;
+                display: flex;
+                flex-direction: column;
+                gap: clamp(1.75rem, 1.288rem + 2.05vw, 3.75rem);
+
+                & .heading {
+                    width: 100%;
+                    display: flex;
+                    flex-direction: column;
+                    gap: clamp(0.75rem, 0.635rem + 0.51vw, 1.25rem);
+
+                    & > span {
+                        display: flex;
+                        align-items: center;
+                        gap: 8px;
+                        color: variables.$Light;
+                        font-family: variables.$Manrope;
+                        font-size: clamp(0.875rem, 0.846rem + 0.13vw, 1rem);
+                        font-style: normal;
+                        font-weight: 500;
+                        line-height: 140%;
+                        white-space: nowrap;
+
+                        & span {
+                            display: block;
+                            align-self: end;
+                            width: 100%;
+                            height: 1px;
+                            background-color: variables.$Light;
+                        }
+                    }
+
+                    & h2 {
+                        color: variables.$Black;
+                        font-family: variables.$Manrope;
+                        font-size: clamp(1.5rem, 1.154rem + 1.54vw, 3rem);
+                        font-style: normal;
+                        font-weight: 500;
+                        line-height: 120%;
+                        letter-spacing: -1.68px;
+                        margin: 0;
+                    }
+                }
+
+                & .information {
+                    display: flex;
+                    flex-direction: column;
+                    gap: clamp(1.75rem, 1.462rem + 1.28vw, 3rem);
+
+                    & .caption {
+                        display: flex;
+                        flex-direction: column;
+                        gap: clamp(1rem, 0.885rem + 0.51vw, 1.5rem);
+
+                        & p {
+                            color: variables.$Grey;
+                            font-family: variables.$Manrope;
+                            font-size: clamp(1rem, 0.942rem + 0.26vw, 1.25rem);
+                            font-style: normal;
+                            font-weight: 500;
+                            line-height: 140%;
+                            margin: 0;
+                        }
+                    }
+
+                    & .advantages__list {
+                        display: grid;
+                        grid-template-columns: repeat(2, 1fr);
+                        gap: clamp(0.75rem, 0.635rem + 0.51vw, 1.25rem);
+
+                        & .item {
+                            display: flex;
+                            gap: 16px;
+
+                            &__image {
+                                display: flex;
+                                align-items: center;
+                                justify-content: center;
+                                flex-shrink: 0;
+                                width: 48px;
+                                height: 48px;
+                                border-radius: 16px;
+                                background-color: rgba(231, 208, 174, 0.20);
+                                padding: 12px;
+
+                                & img {
+                                    width: 100%;
+                                    height: 100%;
+                                    display: block;
+                                    object-fit: cover;
+                                }
+                            }
+
+                            &__text {
+                                display: flex;
+                                flex-direction: column;
+                                gap: 4px;
+
+                                & h3 {
+                                    color: variables.$Black;
+                                    font-family: variables.$Manrope;
+                                    font-size: clamp(0.875rem, 0.846rem + 0.13vw, 1rem);
+                                    font-style: normal;
+                                    font-weight: 600;
+                                    line-height: 140%;
+                                    margin: 0;
+                                }
+
+                                & p {
+                                    color: variables.$Grey;
+                                    font-family: variables.$Manrope;
+                                    font-size: clamp(0.75rem, 0.721rem + 0.13vw, 0.875rem);
+                                    font-style: normal;
+                                    font-weight: 500;
+                                    line-height: 140%;
+                                    margin: 0;
+                                }
+                            }
+                        }
+                    }
+
+                    & .look__masters {
+                        display: flex;
+                        align-items: center;
+                        align-self: start;
+                        justify-content: center;
+                        gap: 8px;
+                        color: variables.$White;
+                        font-family: variables.$Manrope;
+                        font-size: clamp(1rem, 0.971rem + 0.13vw, 1.125rem);
+                        font-style: normal;
+                        font-weight: 600;
+                        line-height: 110%;
+                        letter-spacing: -0.36px;
+                        padding: 14px 32px;
+                        border-radius: 100px;
+                        background-color: variables.$Brown;
+                        border: 1px solid transparent;
+                        transition: background-color variables.$time ease, border variables.$time ease, color variables.$time ease;
+
+                        &:hover {
+                            background-color: transparent;
+                            border: 1px solid variables.$Sand;
+                            color: variables.$Brown;
+
+                            & svg {
+                                stroke: variables.$Brown;
+                            }
+
+                        }
+                        & svg {
+                            stroke: variables.$White;
+                            transition: stroke  variables.$time ease;
+                        }
+                    }
+                }
+            }
+        }
+
+
+        & .bottom {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+
+            & .link {
+                height: clamp(3.125rem, 2.837rem + 1.28vw, 4.375rem);
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                color: variables.$Black;
+                font-family: variables.$Manrope;
+                font-size: clamp(1.125rem, 0.981rem + 0.64vw, 1.75rem);
+                font-style: normal;
+                font-weight: 600;
+                line-height: 120%;
+                letter-spacing: -0.56px;
+                padding: 16px 48px 20px 48px;
+                border-radius: 100px;
+                border: 1px solid variables.$LightSand;
+                background-color: transparent;
+                transition: background-color variables.$time ease, color variables.$time ease, border variables.$time ease;
+
+                &:hover {
+                    border: 1px solid transparent;
+                    background-color: variables.$Brown;
+                    color: variables.$White
+
+                }
+            }
+
+            & .decor {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                width: clamp(3.125rem, 2.837rem + 1.28vw, 4.375rem);
+                height: clamp(3.125rem, 2.837rem + 1.28vw, 4.375rem);
+                border-radius: 100px;
+                border: 1px solid variables.$Light;
+            }
+        }
+    }
+
+    &__bg {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        display: block;
+        object-fit: cover;
+    }
+}

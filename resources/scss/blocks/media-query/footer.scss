@@ -1,0 +1,15 @@
+@media(max-width: 1400px) {
+    .footer {
+        & .content {
+            & .top {
+                flex-direction: column;
+                gap: 28px;
+            }
+
+            & .bottom {
+                flex-direction: column;
+                gap: 60px;
+            }
+        }
+    }
+}

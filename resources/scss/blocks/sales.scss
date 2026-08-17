@@ -1,0 +1,203 @@
+@use '/resources/scss/common/variables';
+
+.sales {
+    padding-top: clamp(0.75rem, 0.692rem + 0.26vw, 1rem);
+    padding-bottom: clamp(3.75rem, 3.173rem + 2.56vw, 6.25rem);
+
+    &__wrapper {
+        display: flex;
+        flex-direction: column;
+        gap: clamp(2.5rem, 2.212rem + 1.28vw, 3.75rem);
+    }
+
+    & h1 {
+        color: variables.$Black;
+        font-family: variables.$Manrope;
+        font-size: clamp(1.5rem, 1.096rem + 1.79vw, 3.25rem);
+        font-style: normal;
+        font-weight: 500;
+        line-height: 120%;
+        letter-spacing: -1.82px;
+        margin: 0;
+    }
+
+    & .content {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        grid-auto-rows: 520px;
+        gap: 20px;
+
+        & .sale__item {
+            position: relative;
+            border-radius: 20px;
+            background: variables.$Back;
+            overflow: hidden;
+
+            & .item__content {
+                display: flex;
+                width: 100%;
+                height: 100%;
+
+                & .left {
+                    max-width: 345px;
+                    width: 100%;
+                    position: relative;
+                    border-radius: 20px;
+                    overflow: hidden;
+                    flex-shrink: 0;
+
+                    & .image {
+                        position: relative;
+                        width: 100%;
+                        height: 100%;
+
+                        &::after {
+                            position: absolute;
+                            content: '';
+                            display: block;
+                            width: 100%;
+                            height: 100%;
+                            inset: 0;
+                            background: rgba(32, 12, 8, 0.40);
+                        }
+
+                        & img {
+                            width: 100%;
+                            height: 100%;
+                            display: block;
+                            object-fit: cover;
+                        }
+                    }
+
+                    & .date {
+                        position: absolute;
+                        z-index: 1;
+                        top: clamp(1rem, 0.827rem + 0.77vw, 1.75rem);
+                        left: clamp(1rem, 0.827rem + 0.77vw, 1.75rem);
+                        display: flex;
+                        align-items: center;
+                        justify-content: center;
+                        padding: 10px 16px;
+                        border-radius: 100px;
+                        color: variables.$DarkGreen;
+                        font-family: variables.$Manrope;
+                        font-size: clamp(1rem, 0.971rem + 0.13vw, 1.125rem);
+                        font-style: normal;
+                        font-weight: 600;
+                        line-height: 110%;
+                        letter-spacing: -0.36px;
+                        background: variables.$White;
+                    }
+
+                    & .title {
+                        position: absolute;
+                        z-index: 1;
+                        bottom: clamp(1rem, 0.827rem + 0.77vw, 1.75rem);
+                        left: clamp(1rem, 0.827rem + 0.77vw, 1.75rem);
+                        color: variables.$White;
+                        font-family: variables.$Manrope;
+                        font-size: clamp(1.25rem, 1.135rem + 0.51vw, 1.75rem);
+                        font-style: normal;
+                        font-weight: 600;
+                        line-height: 120%;
+                        letter-spacing: -0.56px;
+                        margin: 0;
+                    }
+
+                }
+
+                & .right {
+                    display: flex;
+                    flex-direction: column;
+                    justify-content: space-between;
+                    padding: clamp(1.25rem, 1.135rem + 0.51vw, 1.75rem);
+
+                    & .description {
+                        & p {
+                            color: variables.$Grey;
+                            font-family: variables.$Manrope;
+                            font-size: clamp(0.875rem, 0.846rem + 0.13vw, 1rem);
+                            font-style: normal;
+                            font-weight: 500;
+                            line-height: 140%;
+                            margin: 0;
+                        }
+                    }
+
+                    & .info {
+                        display: flex;
+                        flex-direction: column;
+                        gap: 16px;
+
+                        & .book {
+                            display: flex;
+                            align-items: center;
+                            align-self: start;
+                            justify-content: center;
+                            gap: 8px;
+                            padding: clamp(0.75rem, 0.721rem + 0.13vw, 0.875rem) 32px;
+                            color: variables.$White;
+                            font-family: variables.$Manrope;
+                            font-size: clamp(1rem, 0.971rem + 0.13vw, 1.125rem);
+                            font-style: normal;
+                            font-weight: 600;
+                            line-height: 110%;
+                            letter-spacing: -0.36px;
+                            border-radius: 100px;
+                            background-color: variables.$Brown;
+                            border: 1px solid transparent;
+                            transition: background-color variables.$time ease, border variables.$time ease, color variables.$time ease;
+
+                            & svg {
+                                stroke: variables.$White;
+                                transition: stroke variables.$time ease;
+                            }
+
+                            &:hover {
+                                background-color: transparent;
+                                color: variables.$Brown;
+                                border: 1px solid variables.$Sand;
+
+                                & svg {
+                                    stroke: variables.$Brown;
+
+                                }
+                            }
+                        }
+
+                        & .caption {
+                            display: flex;
+                            flex-direction: column;
+                            gap: 8px;
+
+                            & p {
+                                color: variables.$Light;
+                                font-family: variables.$Manrope;
+                                font-size: 12px;
+                                font-style: normal;
+                                font-weight: 500;
+                                line-height: 120%;
+                                letter-spacing: -0.12px;
+                                margin: 0;
+                            }
+
+                            & a {
+                                color: variables.$Brown;
+                                font-family: variables.$Manrope;
+                                font-size: 12px;
+                                font-style: normal;
+                                font-weight: 500;
+                                line-height: 120%;
+                                letter-spacing: -0.12px;
+                            }
+                        }
+                    }
+                }
+
+            }
+
+
+        }
+
+    }
+}

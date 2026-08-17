@@ -1,0 +1,426 @@
+@use '/resources/scss/common/variables';
+
+
+.banner {
+    position: relative;
+    padding-top: 16px;
+    padding-bottom: clamp(2.5rem, 2.212rem + 1.28vw, 3.75rem);
+
+    & .content {
+        position: relative;
+        z-index: 1;
+        display: flex;
+        gap: 60px;
+
+        &__left {
+            max-width: 650px;
+            width: 100%;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+
+            & .top {
+                display: flex;
+                flex-direction: column;
+                gap: clamp(1.5rem, 1.269rem + 1.03vw, 2.5rem);
+
+                & h1 {
+                    color: variables.$Black;
+                    font-family: variables.$LinguaFranca;
+                    font-size: clamp(1.5rem, 1.038rem + 2.05vw, 3.5rem);
+                    font-style: italic;
+                    font-weight: 400;
+                    line-height: 120%;
+                    letter-spacing: -1.96px;
+                    margin: 0;
+                }
+
+                & .buttons {
+                    display: flex;
+                    align-items: center;
+                    gap: 12px;
+
+                    & a {
+                        display: flex;
+                        align-items: center;
+                        justify-content: center;
+                        gap: 8px;
+                        padding: 14px 32px;
+                        border-radius: 100px;
+                        font-family: variables.$Manrope;
+                        font-size: clamp(1rem, 0.971rem + 0.13vw, 1.125rem);
+                        font-style: normal;
+                        font-weight: 600;
+                        line-height: 110%;
+                        letter-spacing: -0.36px;
+                        transition: background-color variables.$time ease, outline-color variables.$time ease, color variables.$time ease;
+                        & svg {
+                            transition: stroke variables.$time ease;
+
+                        }
+                    }
+
+                    & .book {
+                        color: variables.$White;
+                        background-color: variables.$Brown;
+                        outline: 1px solid transparent;
+
+                        & svg {
+                            stroke: variables.$White;
+                        }
+                        &:hover {
+                            color: variables.$Brown;
+                            background-color: transparent;
+                            outline: 1px solid variables.$Sand;
+
+                            & svg {
+                                stroke: variables.$Brown;
+                            }
+                        }
+                    }
+
+                    & .example {
+                        color: variables.$Brown;
+                        background-color: transparent;
+                        outline: 1px solid variables.$Sand;
+
+                        & svg {
+                            stroke: variables.$Brown;
+
+                        }
+
+                        &:hover {
+                            color: variables.$White;
+                            background-color: variables.$Brown;
+                            outline: 1px solid transparent;
+
+                            & svg {
+                                stroke: variables.$White;
+                            }
+                        }
+
+                    }
+
+                }
+            }
+
+            & .mobile__slider {
+                display: none;
+                width: 100%;
+                height: clamp(20rem, 17.115rem + 12.82vw, 32.5rem);
+
+                & .banner__slider {
+                    width: 100%;
+                    height: 100%;
+
+                    &-slide {
+                        width: 100%;
+                        height: 100%;
+                        overflow: hidden;
+                        border-radius: 20px;
+
+                        & .content {
+                            width: 100%;
+                            height: 100%;
+
+                            & img {
+                                width: 100%;
+                                height: 100%;
+                                display: block;
+                                object-fit: cover;
+                            }
+                        }
+                    }
+
+                    &-control {
+                        position: absolute;
+                        z-index: 1;
+                        bottom: 20px;
+                        left: 50%;
+                        transform: translateX(-50%);
+                        display: flex;
+                        align-items: center;
+                        justify-content: center;
+                        gap: 12px;
+                        padding: 8px;
+                        border-radius: 100px;
+                        background-color: rgba(253, 255, 254, 0.40);
+
+                        & button {
+                            display: flex;
+                            align-items: center;
+                            justify-content: center;
+                            width: clamp(2.5rem, 2.442rem + 0.26vw, 2.75rem);
+                            height: clamp(2.5rem, 2.442rem + 0.26vw, 2.75rem);
+                            border-radius: 50%;
+                            background-color: variables.$Sand;
+                            opacity: 1;
+                            transition: opacity variables.$time ease;
+
+                            &.swiper-button-disabled {
+                                opacity: 0.6;
+                            }
+                        }
+
+                    }
+                }
+            }
+
+            & .bottom {
+                display: flex;
+                flex-direction: column;
+                gap: clamp(1.5rem, 0.981rem + 2.31vw, 3.75rem);
+
+                & .info {
+                    width: 100%;
+                    display: flex;
+                    flex-direction: column;
+                    gap: clamp(1rem, 0.769rem + 1.03vw, 2rem);
+
+                    & h2 {
+                        display: flex;
+                        align-items: center;
+                        gap: 8px;
+                        width: 100%;
+                        color: variables.$Grey;
+                        font-family: variables.$Manrope;
+                        font-size: clamp(0.875rem, 0.846rem + 0.13vw, 1rem);
+                        font-style: normal;
+                        font-weight: 500;
+                        line-height: 140%;
+                        white-space: nowrap;
+                        margin: 0;
+
+                        & span {
+                            display: flex;
+                            align-self: end;
+                            background-color: variables.$Grey;
+                            width: 100%;
+                            height: 1px;
+                        }
+                    }
+
+                    & p {
+                        color: variables.$Black;
+                        font-family: variables.$Manrope;
+                        font-size: clamp(1rem, 0.942rem + 0.26vw, 1.25rem);
+                        font-style: normal;
+                        font-weight: 500;
+                        line-height: 140%;
+                        margin: 0;
+                    }
+                }
+
+                & .address {
+                    display: flex;
+                    flex-direction: column;
+
+                    gap: 8px;
+
+                    & a {
+                        display: flex;
+                        align-items: center;
+                        align-self: start;
+                        justify-content: center;
+                        gap: 8px;
+                        color: variables.$Black;
+                        font-family: variables.$Manrope;
+                        font-size: clamp(0.75rem, 0.692rem + 0.26vw, 1rem);
+                        font-style: normal;
+                        font-weight: 500;
+                        line-height: 140%;
+                        padding: 8px 12px;
+                        border-radius: 100px;
+                        border: 1px solid variables.$LightSand;
+                        background-color: transparent;
+                    }
+                }
+            }
+        }
+
+        &__right {
+            max-width: 690px;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+
+
+            & .top {
+                width: 100%;
+                height: clamp(20rem, 17.115rem + 12.82vw, 32.5rem);
+
+                & .banner__slider {
+                    position: relative;
+                    width: 100%;
+                    height: 100%;
+
+                    &-slide {
+                        width: 100%;
+                        height: 100%;
+                        overflow: hidden;
+                        border-radius: 20px;
+
+                        & .content {
+                            width: 100%;
+                            height: 100%;
+
+                            & img {
+                                width: 100%;
+                                height: 100%;
+                                display: block;
+                                object-fit: cover;
+                            }
+                        }
+                    }
+
+                    &-control {
+                        position: absolute;
+                        z-index: 1;
+                        bottom: 20px;
+                        left: 50%;
+                        transform: translateX(-50%);
+                        display: flex;
+                        align-items: center;
+                        justify-content: center;
+                        gap: 12px;
+                        padding: 8px;
+                        border-radius: 100px;
+                        background-color: rgba(253, 255, 254, 0.40);
+
+                        & button {
+                            display: flex;
+                            align-items: center;
+                            justify-content: center;
+                            width: clamp(2.5rem, 2.442rem + 0.26vw, 2.75rem);
+                            height: clamp(2.5rem, 2.442rem + 0.26vw, 2.75rem);
+                            border-radius: 50%;
+                            background-color: variables.$Sand;
+                            opacity: 1;
+                            transition: opacity variables.$time ease;
+
+                            &.swiper-button-disabled {
+                                opacity: 0.6;
+                            }
+                        }
+
+                    }
+                }
+            }
+
+            & .bottom {
+                display: flex;
+                align-self: center;
+                gap: 20px;
+                width: 100%;
+
+                .sale {
+                    position: relative;
+                    display: block;
+                    width: 50%;
+                    border-radius: 20px;
+                    overflow: hidden;
+                    height: 282px;
+
+                    &__img {
+                        position: relative;
+                        width: 100%;
+                        height: 100%;
+                        display: block;
+
+                        &::after {
+                            position: absolute;
+                            content: '';
+                            display: block;
+                            inset: 0;
+                            background: rgba(32, 12, 8, 0.40);
+                        }
+                        & img {
+                            width: 100%;
+                            height: 100%;
+                            display: block;
+                            object-fit: cover;
+                        }
+                    }
+
+                    & .date {
+                        position: absolute;
+                        z-index: 1;
+                        top: 16px;
+                        right: 16px;
+                        display: flex;
+                        align-items: center;
+                        justify-content: center;
+                        padding: 10px 12px;
+                        color: variables.$DarkGreen;
+                        font-family: variables.$Manrope;
+                        font-size: 18px;
+                        font-style: normal;
+                        font-weight: 600;
+                        line-height: 110%;
+                        letter-spacing: -0.36px;
+                        border-radius: 100px;
+                        background: variables.$White;
+                    }
+
+                    & .info {
+                        position: absolute;
+                        z-index: 1;
+                        bottom: 16px;
+                        left: 16px;
+                        display: flex;
+                        flex-direction: column;
+                        gap: 12px;
+
+                        & h3 {
+                            color: variables.$White;
+                            font-family: variables.$Manrope;
+                            font-size:clamp(1.25rem, 1.135rem + 0.51vw, 1.75rem);
+                            font-style: normal;
+                            font-weight: 600;
+                            line-height: 120%;
+                            letter-spacing: -0.56px;
+                            margin: 0;
+                        }
+
+                        & span {
+                            color: variables.$White;
+                            font-family: variables.$Manrope;
+                            font-size: 12px;
+                            font-style: normal;
+                            font-weight: 500;
+                            line-height: 120%;
+                            letter-spacing: -0.12px;
+                        }
+                    }
+                }
+
+
+                & .image {
+                    display: block;
+                    width: 50%;
+                    border-radius: 20px;
+                    overflow: hidden;
+                    height: 282px;
+
+                    & img {
+                        width: 100%;
+                        height: 100%;
+                        display: block;
+                        object-fit: cover;
+                    }
+                }
+            }
+        }
+    }
+
+    &__bg {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+    }
+}
+
+
+

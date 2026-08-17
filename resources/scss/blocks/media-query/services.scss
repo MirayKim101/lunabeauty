@@ -1,0 +1,68 @@
+@use '/resources/scss/common/variables';
+
+
+@media(max-width: 992px) {
+
+    .services {
+        & .content {
+            & .contents {
+                & .content {
+                    &__tab {
+                        &-wrapper {
+                            & .table {
+                                &__header {
+                                    padding: 0;
+                                    grid-template-columns: 1fr 1fr;
+                                    border-radius: 20px;
+                                    display: none;
+                                    & .name {
+                                        grid-column: 1 / -1;
+                                        border-bottom: 1px solid variables.$LightSand;
+                                        padding: 20px 20px 12px;
+                                    }
+
+                                    & .time {
+                                        grid-column: auto;
+                                        padding: 12px 20px 20px;
+                                    }
+
+                                    & .price {
+                                        grid-column: auto;
+                                        padding: 12px 20px 20px;
+                                    }
+
+
+                                }
+
+                                &__row {
+                                    padding: 16px;
+                                    &-wrapper {
+                                        grid-template-columns: 1fr 1fr;
+                                        row-gap: 12px;
+                                        & .name {
+                                            grid-column: 1 / -1;
+                                        }
+
+                                        & .time {
+                                            grid-column: auto;
+                                        }
+
+                                        & .price {
+                                            grid-column: auto;
+                                        }
+
+                                    }
+                                }
+
+                            }
+
+
+                        }
+
+
+                    }
+                }
+            }
+        }
+    }
+}

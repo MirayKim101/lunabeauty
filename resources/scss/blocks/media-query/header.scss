@@ -1,0 +1,26 @@
+@use '/resources/scss/common/variables';
+
+
+@media(max-width: 1400px) {
+    .header {
+        border-bottom: 1px solid variables.$Sand;
+
+
+        &__nav {
+            display: none;
+        }
+
+        &__info {
+            display: none;
+        }
+
+        &__burger {
+            display: flex;
+        }
+
+        &__mobile {
+            display: flex;
+        }
+
+    }
+}

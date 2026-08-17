@@ -1,0 +1,41 @@
+@use '/resources/scss/common/variables';
+
+.breadcrumbs {
+    display: flex;
+    margin: 32px 0 20px;
+}
+.breadcrumbs-item {
+    display: flex;
+    align-items: center;
+    a, span {
+        color: variables.$Grey;
+        font-family: variables.$Manrope;
+        font-size: 16px;
+        font-style: normal;
+        font-weight: 500;
+        line-height: 120%;
+        letter-spacing: -0.32px;
+    }
+
+    a {
+        color: variables.$Grey;
+
+    }
+
+    span {
+        color: variables.$Grey;
+
+    }
+}
+
+.breadcrumbs-item:not(:last-child)::after {
+    content: "-";
+    margin: 0 8px;
+    color: variables.$Grey;
+    font-family: variables.$Manrope;
+    font-size: 16px;
+    font-style: normal;
+    font-weight: 500;
+    line-height: 120%;
+    letter-spacing: -0.32px;
+}

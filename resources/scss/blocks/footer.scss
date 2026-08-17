@@ -1,0 +1,275 @@
+@use '/resources/scss/common/variables';
+
+
+.footer {
+    padding-top: clamp(3.75rem, 3.173rem + 2.56vw, 6.25rem);
+    padding-bottom: clamp(2.5rem, 2.212rem + 1.28vw, 3.75rem);
+    background-color: variables.$Back;
+
+    & .content {
+        width: 100%;
+
+        & .top {
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            border-bottom: 1px solid variables.$LightSand;
+            padding-bottom: clamp(2.5rem, 2.212rem + 1.28vw, 3.75rem);
+
+            & .logo {
+                width: clamp(7.5rem, 7.212rem + 1.28vw, 8.75rem);
+                height: clamp(7.5rem, 7.212rem + 1.28vw, 8.75rem);
+
+                & img {
+                    width: 100%;
+                    height: 100%;
+                    display: block;
+                    object-fit: cover;
+                }
+            }
+
+            & .info {
+                max-width: 690px;
+                width: 100%;
+                display: flex;
+                flex-direction: column;
+                gap: clamp(1rem, 0.942rem + 0.26vw, 1.25rem);
+
+                & p {
+                    color: variables.$Black;
+                    font-family: variables.$Manrope;
+                    font-size: clamp(1rem, 0.942rem + 0.26vw, 1.25rem);
+                    font-style: normal;
+                    font-weight: 500;
+                    line-height: 140%;
+                    margin: 0;
+
+                    & span {
+                        color: variables.$Brown;
+                        font-family: variables.$Manrope;
+                        font-size: clamp(1rem, 0.942rem + 0.26vw, 1.25rem);
+                        font-style: normal;
+                        font-weight: 500;
+                        line-height: 140%;
+                    }
+                }
+
+                & a {
+                    display: flex;
+                    align-items: center;
+                    align-self: start;
+                    justify-content: center;
+                    padding: clamp(0.75rem, 0.721rem + 0.13vw, 0.875rem) 32px;
+                    border-radius: 100px;
+                    color: variables.$White;
+                    font-family: variables.$Manrope;
+                    font-size: clamp(1rem, 0.971rem + 0.13vw, 1.125rem);
+                    font-style: normal;
+                    font-weight: 600;
+                    line-height: 110%;
+                    letter-spacing: -0.36px;
+                    background-color: variables.$Brown;
+                    border: 1px solid transparent;
+                    transition: background-color variables.$time ease,
+                    color variables.$time ease,
+                    border variables.$time ease;
+
+                    &:hover {
+                        color: variables.$Brown;
+                        background-color: transparent;
+                        border: 1px solid variables.$Sand;
+                    }
+                }
+            }
+
+            .contacts {
+                display: flex;
+                flex-direction: column;
+                gap: clamp(1rem, 0.942rem + 0.26vw, 1.25rem);
+
+                & span {
+                    color: variables.$Grey;
+                    font-family: variables.$Manrope;
+                    font-size: clamp(1rem, 0.942rem + 0.26vw, 1.25rem);
+                    font-style: normal;
+                    font-weight: 500;
+                    line-height: 140%;
+                }
+
+                & a {
+                    color: variables.$Black;
+                    font-family: variables.$Manrope;
+                    font-size: clamp(1.25rem, 1.135rem + 0.51vw, 1.75rem);
+                    font-style: normal;
+                    font-weight: 600;
+                    line-height: 120%;
+                    letter-spacing: -0.56px;
+                }
+
+                & .socials {
+                    display: flex;
+                    align-items: center;
+                    gap: 8px;
+
+                    &__item {
+                        display: flex;
+                        align-items: center;
+                        justify-content: center;
+                        width: 44px;
+                        height: 44px;
+                        background-color: variables.$White;
+                        border-radius: 50%;
+
+                    }
+                }
+            }
+        }
+
+        & .bottom {
+            padding-top: clamp(2.5rem, 2.212rem + 1.28vw, 3.75rem);
+            display: flex;
+            justify-content: space-between;
+
+            & .info {
+                max-width: 690px;
+                width: 100%;
+                display: flex;
+                flex-direction: column;
+                gap: 28px;
+
+                & span {
+                    color: variables.$Grey;
+                    font-family: variables.$Manrope;
+                    font-size: clamp(1rem, 0.942rem + 0.26vw, 1.25rem);
+                    font-style: normal;
+                    font-weight: 500;
+                    line-height: 140%;
+                }
+
+                &__address {
+                    color: variables.$Black;
+                    font-family: variables.$Manrope;
+                    font-size: clamp(1.25rem, 1.135rem + 0.51vw, 1.75rem);
+                    font-style: normal;
+                    font-weight: 600;
+                    line-height: 120%;
+                    letter-spacing: -0.56px;
+                }
+
+                & .schedule {
+                    display: flex;
+                    gap: 12px;
+
+                    &__list {
+                        display: flex;
+                        flex-direction: column;
+
+                        & span {
+                            color: variables.$Grey;
+                            font-family: variables.$Manrope;
+                            font-size: 16px;
+                            font-style: normal;
+                            font-weight: 500;
+                            line-height: 140%;
+                        }
+                    }
+                }
+
+                & .gis {
+                    display: flex;
+                    align-items: center;
+                    gap: 4px;
+
+                    & span {
+                        color: variables.$Black;
+                        font-family: variables.$Manrope;
+                        font-size: 18px;
+                        font-style: normal;
+                        font-weight: 600;
+                        line-height: 110%;
+                        letter-spacing: -0.36px;
+                        text-decoration-line: underline;
+                        text-decoration-style: solid;
+                        text-decoration-skip-ink: none;
+                        text-decoration-thickness: auto;
+                        text-underline-offset: auto;
+                        text-underline-position: from-font;
+                    }
+                }
+            }
+
+            & .menu {
+                display: flex;
+                flex-direction: column;
+                gap: clamp(1rem, 0.827rem + 0.77vw, 1.75rem);
+
+                & span {
+                    color: variables.$Grey;
+                    font-family: variables.$Manrope;
+                    font-size: clamp(1rem, 0.942rem + 0.26vw, 1.25rem);
+                    font-style: normal;
+                    font-weight: 500;
+                    line-height: 140%;
+                }
+
+                &__list {
+                    display: flex;
+                    flex-direction: column;
+                    gap: clamp(0.75rem, 0.635rem + 0.51vw, 1.25rem);
+
+                    & li {
+                        & a {
+                            display: flex;
+                            align-items: center;
+                            gap: 4px;
+                            color: variables.$Black;
+                            font-family: variables.$Manrope;
+                            font-size: 16px;
+                            font-style: normal;
+                            font-weight: 500;
+                            line-height: 120%;
+                            letter-spacing: -0.32px;
+                        }
+                    }
+                }
+            }
+
+            & .licenses {
+                display: flex;
+                flex-direction: column;
+                gap: clamp(1rem, 0.942rem + 0.26vw, 1.25rem);
+
+                & a, span {
+                    color: variables.$Light;
+                    font-family: variables.$Manrope;
+                    font-size: 12px;
+                    font-style: normal;
+                    font-weight: 500;
+                    line-height: 120%;
+                    letter-spacing: -0.12px;
+                }
+
+                & .site {
+                    display: flex;
+                    align-items: center;
+                    gap: 12px;
+
+                    & .links {
+                        display: flex;
+                        flex-direction: column;
+                        gap: 4px;
+                        & a {
+                            color: variables.$Light;
+                            font-family: variables.$Manrope;
+                            font-size: 12px;
+                            font-style: normal;
+                            font-weight: 500;
+                            line-height: 120%;
+                            letter-spacing: -0.12px;
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

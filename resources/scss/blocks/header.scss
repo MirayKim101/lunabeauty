@@ -1,0 +1,330 @@
+@use '/resources/scss/common/variables';
+@use "/resources/scss/common/mixins";
+
+
+.header {
+    position: relative;
+    z-index: 1000;
+    background-color: variables.$White;
+    border-bottom: 1px solid transparent;
+
+    &__wrapper {
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+    }
+
+    &__nav {
+        & .menu {
+            &__list {
+                display: flex;
+                align-items: center;
+                gap: 32px;
+
+                & li {
+                    & a {
+                        display: flex;
+                        align-items: center;
+                        gap: 4px;
+                        color: variables.$Black;
+                        font-family: variables.$Manrope;
+                        font-size: 16px;
+                        font-style: normal;
+                        font-weight: 500;
+                        line-height: 120%;
+                        letter-spacing: -0.32px;
+                        transition: color variables.$time ease;
+                        white-space: nowrap;
+
+                        & svg {
+                            stroke: #312621;
+                            transition: stroke variables.$time ease;
+                        }
+
+                        &:hover {
+                            color: variables.$Brown;
+
+                            & svg {
+                                stroke: variables.$Brown;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    &__logo {
+        width: clamp(3.75rem, 3.173rem + 2.56vw, 6.25rem);
+        height: clamp(3.75rem, 3.173rem + 2.56vw, 6.25rem);
+
+        & img {
+            width: 100%;
+            height: 100%;
+            display: block;
+            object-fit: cover;
+        }
+    }
+
+    &__info {
+        display: flex;
+        align-items: center;
+        gap: 28px;
+
+        & .phone {
+            color: variables.$Black;
+            font-family: variables.$Manrope;
+            font-size: 18px;
+            font-style: normal;
+            font-weight: 600;
+            line-height: 110%;
+            letter-spacing: -0.36px;
+            white-space: nowrap;
+            transition: color variables.$time ease;
+
+            &:hover {
+                color: variables.$Brown;
+            }
+        }
+
+        & .socials {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+
+            &__link {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                width: 44px;
+                height: 44px;
+                border-radius: 50%;
+                background-color: #FDF4DB;
+                outline: 1px solid transparent;
+                transition: background-color variables.$time ease, outline-color variables.$time ease;
+
+                & svg {
+                    flex-shrink: 0;
+                }
+
+                &:hover {
+                    background-color: transparent;
+                    outline-color: variables.$Beuge;
+                }
+
+            }
+        }
+
+        & .book {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            max-width: 165px;
+            width: 100%;
+            min-height: 44px;
+            border-radius: 100px;
+            background-color: variables.$Brown;
+            color: variables.$White;
+            font-family: variables.$Manrope;
+            font-size: 18px;
+            font-style: normal;
+            font-weight: 600;
+            line-height: 110%;
+            letter-spacing: -0.36px;
+            padding: 12px 32px;
+            outline: 1px solid transparent;
+            transition: background-color variables.$time ease, color variables.$time ease, outline-color variables.$time ease;
+
+            &:hover {
+                background-color: transparent;
+                color: variables.$Brown;
+                outline-color: variables.$Beuge;
+            }
+        }
+    }
+
+    &__burger {
+        position: relative;
+        display: none;
+        align-items: center;
+        justify-content: center;
+        width: 44px;
+        height: 44px;
+        border-radius: 50%;
+        background-color: #FDF4DB;
+
+        & span {
+            position: relative;
+            display: block;
+            width: 20px;
+            height: 2px;
+            background-color: variables.$Brown;
+            transition: background-color variables.$time ease;
+
+            &::before, &::after {
+                content: '';
+                position: absolute;
+                left: 0;
+                width: 20px;
+                height: 2px;
+                background-color: variables.$Brown;
+                transition: transfrom variables.$time ease;
+            }
+
+            &::before {
+                top: -5px;
+
+            }
+
+            &::after {
+                bottom: -5px;
+
+            }
+
+        }
+
+        &.active {
+            & span {
+                background-color: transparent;
+
+                &::before {
+                    transform: rotate(45deg);
+                    top: 0;
+                }
+
+                &::after {
+                    transform: rotate(-45deg);
+                    bottom: 0;
+                }
+            }
+        }
+    }
+
+    &__mobile {
+        display: none;
+        align-items: center;
+        justify-content: center;
+        position: absolute;
+        padding: 80px 40px 40px 40px;
+        top: 100%;
+        right: 0;
+        max-width: 360px;
+        width: 100%;
+        min-height: 644px;
+        height: 100%;
+        opacity: 0;
+        visibility: hidden;
+        transform: translateX(100%);
+        pointer-events: none;
+        background-color: variables.$White;
+        transition: opacity variables.$time ease, transform variables.$time ease, visibility 0s linear variables.$time;
+
+        & .content {
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+
+            & .menu {
+                &__list {
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    flex-direction: column;
+                    gap: 20px;
+
+                    & li {
+                        & a {
+                            display: flex;
+                            align-items: center;
+                            gap: 4px;
+
+                            color: variables.$Brown;
+                            font-family: variables.$Manrope;
+                            font-size: 16px;
+                            font-style: normal;
+                            font-weight: 500;
+                            line-height: 120%;
+                            letter-spacing: -0.32px;
+
+                            padding: 12px 20px;
+
+                            outline: 1px solid variables.$Brown;
+                            border-radius: 100px;
+                            background-color: transparent;
+
+                            & svg {
+                                stroke: variables.$Brown;
+                                transition: stroke variables.$time ease;
+                            }
+                        }
+                    }
+                }
+            }
+
+            & .info {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+                gap: 20px;
+
+                & .phone {
+                    color: variables.$Black;
+                    font-family: variables.$Manrope;
+                    font-size: 24px;
+                    font-style: normal;
+                    font-weight: 600;
+                    line-height: 110%;
+                    letter-spacing: -0.48px;
+                }
+
+                & .socials {
+                    display: flex;
+                    align-items: center;
+                    gap: 8px;
+
+                    &__link {
+                        display: flex;
+                        align-items: center;
+                        justify-content: center;
+                        width: 44px;
+                        height: 44px;
+                        background-color: #FDF4DB;
+                        border-radius: 50%;
+
+                    }
+                }
+
+                & .book {
+                    max-width: 280px;
+                    width: 100%;
+                    height: 40px;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    border-radius: 100px;
+                    background: variables.$Brown;
+                    color: variables.$White;
+                    font-family: variables.$Manrope;
+                    font-size: 16px;
+                    font-style: normal;
+                    font-weight: 600;
+                    line-height: 110%;
+                    letter-spacing: -0.32px;
+                }
+            }
+        }
+
+        &.active {
+            opacity: 1;
+            visibility: visible;
+            pointer-events: auto;
+            transform: translateX(0);
+            transition: opacity variables.$time ease, transform variables.$time ease, visibility 0s;
+
+        }
+
+    }
+}
